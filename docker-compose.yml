@@ -1,0 +1,41 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: hpmo-backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      CHROMA_COLLECTION_NAME: ${CHROMA_COLLECTION_NAME:-hpmo_jobs_pilot_1000}
+      CHROMA_PERSIST_DIRECTORY: /app/vectorstore/chroma_db
+      KNOWLEDGE_BASE_CSV_PATH: /app/data/processed/hpmo_processed_knowledge_base.csv
+      VALIDATION_CSV_PATH: /app/data/processed/hpmo_processed_validation_data.csv
+      HELDOUT_RESULTS_PATH: /app/results/heldout_validation_results.txt
+      RECOMMENDATIONS_DB_PATH: /app/data/runtime/recommendations_history.sqlite3
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://localhost:5173,http://localhost}
+    ports:
+      - "${API_PORT:-8000}:8000"
+    volumes:
+      # Mount existing persisted ChromaDB collection & research datasets so KB is preserved across restarts
+      - "${HOST_CHROMA_DIR:-../HPMO/Gen AI Exp/vectorstore/chroma_db}:/app/vectorstore/chroma_db"
+      - "${HOST_DATA_DIR:-../HPMO/Gen AI Exp/data/processed}:/app/data/processed:ro"
+      - "${HOST_RESULTS_DIR:-../HPMO/Gen AI Exp/results}:/app/results:ro"
+      - hpmo_runtime_data:/app/data/runtime
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: hpmo-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-3000}:80"
+
+volumes:
+  hpmo_runtime_data:
+    driver: local

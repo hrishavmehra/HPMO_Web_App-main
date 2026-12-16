@@ -1,0 +1,46 @@
+services:
+  - type: web
+    name: hpmo-backend
+    runtime: python
+    plan: free
+    autoDeploy: true
+    buildCommand: >-
+      pip install --upgrade pip &&
+      pip install -r backend/requirements.txt &&
+      python backend/scripts/restore_kb.py
+    startCommand: >-
+      uvicorn app.main:app
+      --app-dir backend
+      --host 0.0.0.0
+      --port $PORT
+      --workers 1
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: LLM_PROVIDER
+        value: google_genai
+      - key: LLM_MODEL
+        value: gemini-3.5-flash-lite
+      - key: LLM_API_KEY
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: COLLECTION_NAME
+        value: hpmo_jobs_pilot_1000
+      - key: CHROMA_PERSIST_DIRECTORY
+        value: ./backend/data/chroma_db
+      - key: CHROMA_AUTO_RESTORE
+        value: "true"
+      - key: CHROMA_EXPECTED_MIN_RECORDS
+        value: "1000"
+      - key: KNOWLEDGE_BASE_CSV_PATH
+        value: ./backend/data/knowledge_base/hpmo_processed_knowledge_base.csv
+      - key: VALIDATION_CSV_PATH
+        value: ./backend/data/knowledge_base/hpmo_processed_validation_data.csv
+      - key: HELDOUT_RESULTS_PATH
+        value: ./backend/data/knowledge_base/heldout_validation_results.txt
+      - key: RECOMMENDATIONS_DB_PATH
+        value: ./backend/data/recommendations_history.sqlite3
+      - key: LOG_LEVEL
+        value: INFO

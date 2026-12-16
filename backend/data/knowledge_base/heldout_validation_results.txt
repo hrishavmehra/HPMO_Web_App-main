@@ -1,0 +1,262 @@
+HPMO HELD-OUT VALIDATION RESULTS
+==================================================
+
+Reference jobs: 80
+Validation jobs: 20
+Top-K: 5
+Prediction method: Median of top-5 retrieved outcomes
+
+OVERALL METRICS
+--------------------------------------------------
+MAE:
+Semantic Retrieval:   259.7583 GB
+Structured Retrieval: 261.4933 GB
+Global Median:        271.9459 GB
+
+RMSE:
+Semantic Retrieval:   1111.7820 GB
+Structured Retrieval: 1119.2786 GB
+Global Median:        1118.5885 GB
+
+PER-JOB RESULTS
+==================================================
+
+Job ID: 13981239
+Actual proxy: 21.5057 GB
+Semantic prediction: 21.6554 GB
+Semantic absolute error: 0.1497 GB
+Semantic neighbors: 13923593, 13886626, 13982361, 13963361, 13860206
+Structured prediction: 16.0728 GB
+Structured absolute error: 5.4329 GB
+Structured neighbors: 13894950, 13886626, 13898917, 13905309, 13970735
+Global median baseline: 20.1656 GB
+Baseline absolute error: 1.3401 GB
+----------------------------------------
+
+Job ID: 13997711
+Actual proxy: 3.0444 GB
+Semantic prediction: 21.6554 GB
+Semantic absolute error: 18.6110 GB
+Semantic neighbors: 13860206, 14008388, 13890103, 13987971, 13849279
+Structured prediction: 16.0728 GB
+Structured absolute error: 13.0284 GB
+Structured neighbors: 13894950, 13886626, 13898917, 13905309, 13970735
+Global median baseline: 20.1656 GB
+Baseline absolute error: 17.1212 GB
+----------------------------------------
+
+Job ID: 13848562
+Actual proxy: 1.8368 GB
+Semantic prediction: 23.9353 GB
+Semantic absolute error: 22.0985 GB
+Semantic neighbors: 13860206, 14008388, 13890103, 13987971, 14013056
+Structured prediction: 16.0728 GB
+Structured absolute error: 14.2360 GB
+Structured neighbors: 13894950, 13886626, 13898917, 13905309, 13970735
+Global median baseline: 20.1656 GB
+Baseline absolute error: 18.3288 GB
+----------------------------------------
+
+Job ID: 13847399
+Actual proxy: 5020.6577 GB
+Semantic prediction: 49.4798 GB
+Semantic absolute error: 4971.1779 GB
+Semantic neighbors: 13778475, 13854027, 13897338, 13951930, 13789341
+Structured prediction: 16.0728 GB
+Structured absolute error: 5004.5849 GB
+Structured neighbors: 13778475, 13894950, 13886626, 13898917, 13905309
+Global median baseline: 20.1656 GB
+Baseline absolute error: 5000.4921 GB
+----------------------------------------
+
+Job ID: 13796098
+Actual proxy: 0.9816 GB
+Semantic prediction: 17.2340 GB
+Semantic absolute error: 16.2524 GB
+Semantic neighbors: 13905309, 13783934, 13901524, 13860206, 13901606
+Structured prediction: 16.0728 GB
+Structured absolute error: 15.0912 GB
+Structured neighbors: 13894950, 13886626, 13898917, 13905309, 13970735
+Global median baseline: 20.1656 GB
+Baseline absolute error: 19.1840 GB
+----------------------------------------
+
+Job ID: 13904829
+Actual proxy: 19.1935 GB
+Semantic prediction: 17.2340 GB
+Semantic absolute error: 1.9595 GB
+Semantic neighbors: 13905309, 13783934, 13860206, 13901524, 13901606
+Structured prediction: 16.0728 GB
+Structured absolute error: 3.1207 GB
+Structured neighbors: 13894950, 13886626, 13898917, 13905309, 13970735
+Global median baseline: 20.1656 GB
+Baseline absolute error: 0.9721 GB
+----------------------------------------
+
+Job ID: 13897352
+Actual proxy: 71.8417 GB
+Semantic prediction: 72.0402 GB
+Semantic absolute error: 0.1985 GB
+Semantic neighbors: 13897625, 13892031, 13897656, 13897364, 13897732
+Structured prediction: 71.4522 GB
+Structured absolute error: 0.3895 GB
+Structured neighbors: 13897711, 13897728, 13897656, 13897364, 13897585
+Global median baseline: 20.1656 GB
+Baseline absolute error: 51.6761 GB
+----------------------------------------
+
+Job ID: 13972473
+Actual proxy: 16.3356 GB
+Semantic prediction: 22.2784 GB
+Semantic absolute error: 5.9428 GB
+Semantic neighbors: 13923593, 13886626, 13982361, 13963361, 13970735
+Structured prediction: 16.0728 GB
+Structured absolute error: 0.2628 GB
+Structured neighbors: 13894950, 13886626, 13898917, 13905309, 13970735
+Global median baseline: 20.1656 GB
+Baseline absolute error: 3.8300 GB
+----------------------------------------
+
+Job ID: 13782157
+Actual proxy: 91.2083 GB
+Semantic prediction: 21.6554 GB
+Semantic absolute error: 69.5529 GB
+Semantic neighbors: 13788892, 13860206, 13849279, 13987971, 13886626
+Structured prediction: 16.0728 GB
+Structured absolute error: 75.1355 GB
+Structured neighbors: 13894950, 13886626, 13898917, 13905309, 13970735
+Global median baseline: 20.1656 GB
+Baseline absolute error: 71.0427 GB
+----------------------------------------
+
+Job ID: 13897551
+Actual proxy: 71.9525 GB
+Semantic prediction: 72.0402 GB
+Semantic absolute error: 0.0877 GB
+Semantic neighbors: 13897625, 13892031, 13897656, 13897364, 13897732
+Structured prediction: 71.4522 GB
+Structured absolute error: 0.5003 GB
+Structured neighbors: 13897711, 13897728, 13897656, 13897364, 13897585
+Global median baseline: 20.1656 GB
+Baseline absolute error: 51.7869 GB
+----------------------------------------
+
+Job ID: 13897744
+Actual proxy: 66.8194 GB
+Semantic prediction: 72.0402 GB
+Semantic absolute error: 5.2208 GB
+Semantic neighbors: 13897625, 13892031, 13897656, 13897364, 13897732
+Structured prediction: 71.4522 GB
+Structured absolute error: 4.6328 GB
+Structured neighbors: 13897711, 13897728, 13897656, 13897364, 13897585
+Global median baseline: 20.1656 GB
+Baseline absolute error: 46.6539 GB
+----------------------------------------
+
+Job ID: 13783678
+Actual proxy: 13.1976 GB
+Semantic prediction: 17.2340 GB
+Semantic absolute error: 4.0364 GB
+Semantic neighbors: 13905309, 13860206, 13783934, 13901524, 13901606
+Structured prediction: 16.0728 GB
+Structured absolute error: 2.8752 GB
+Structured neighbors: 13894950, 13886626, 13898917, 13905309, 13970735
+Global median baseline: 20.1656 GB
+Baseline absolute error: 6.9680 GB
+----------------------------------------
+
+Job ID: 13869340
+Actual proxy: 20.8448 GB
+Semantic prediction: 21.6554 GB
+Semantic absolute error: 0.8106 GB
+Semantic neighbors: 13860206, 13890103, 13987971, 14008388, 13849279
+Structured prediction: 16.0728 GB
+Structured absolute error: 4.7720 GB
+Structured neighbors: 13894950, 13886626, 13898917, 13905309, 13970735
+Global median baseline: 20.1656 GB
+Baseline absolute error: 0.6792 GB
+----------------------------------------
+
+Job ID: 13794828
+Actual proxy: 32.4710 GB
+Semantic prediction: 17.2340 GB
+Semantic absolute error: 15.2370 GB
+Semantic neighbors: 13905309, 13783934, 13901524, 13860206, 13901606
+Structured prediction: 16.0728 GB
+Structured absolute error: 16.3982 GB
+Structured neighbors: 13894950, 13886626, 13898917, 13905309, 13970735
+Global median baseline: 20.1656 GB
+Baseline absolute error: 12.3054 GB
+----------------------------------------
+
+Job ID: 13956447
+Actual proxy: 4.0572 GB
+Semantic prediction: 1.4843 GB
+Semantic absolute error: 2.5729 GB
+Semantic neighbors: 13951930, 13955921, 13789341, 13939165, 13951844
+Structured prediction: 3.7925 GB
+Structured absolute error: 0.2647 GB
+Structured neighbors: 13799260, 13951930, 14017418, 13955921, 13789341
+Global median baseline: 20.1656 GB
+Baseline absolute error: 16.1084 GB
+----------------------------------------
+
+Job ID: 13818165
+Actual proxy: 72.0913 GB
+Semantic prediction: 24.5296 GB
+Semantic absolute error: 47.5617 GB
+Semantic neighbors: 13817119, 13788892, 13977218, 13972338, 13923593
+Structured prediction: 16.0728 GB
+Structured absolute error: 56.0185 GB
+Structured neighbors: 13817119, 13894950, 13886626, 13898917, 13905309
+Global median baseline: 20.1656 GB
+Baseline absolute error: 51.9257 GB
+----------------------------------------
+
+Job ID: 13948864
+Actual proxy: 15.9342 GB
+Semantic prediction: 21.6554 GB
+Semantic absolute error: 5.7212 GB
+Semantic neighbors: 13886626, 13923593, 13982361, 13963361, 13860206
+Structured prediction: 16.0728 GB
+Structured absolute error: 0.1386 GB
+Structured neighbors: 13894950, 13886626, 13898917, 13905309, 13970735
+Global median baseline: 20.1656 GB
+Baseline absolute error: 4.2314 GB
+----------------------------------------
+
+Job ID: 13925084
+Actual proxy: 23.5471 GB
+Semantic prediction: 21.6554 GB
+Semantic absolute error: 1.8917 GB
+Semantic neighbors: 13923593, 13886626, 13982361, 13963361, 13860206
+Structured prediction: 16.0728 GB
+Structured absolute error: 7.4743 GB
+Structured neighbors: 13894950, 13886626, 13898917, 13905309, 13970735
+Global median baseline: 20.1656 GB
+Baseline absolute error: 3.3815 GB
+----------------------------------------
+
+Job ID: 13897771
+Actual proxy: 75.6331 GB
+Semantic prediction: 72.0402 GB
+Semantic absolute error: 3.5929 GB
+Semantic neighbors: 13897625, 13892031, 13897656, 13897364, 13897732
+Structured prediction: 71.4522 GB
+Structured absolute error: 4.1809 GB
+Structured neighbors: 13897711, 13897728, 13897656, 13897364, 13897585
+Global median baseline: 20.1656 GB
+Baseline absolute error: 55.4675 GB
+----------------------------------------
+
+Job ID: 13913254
+Actual proxy: 14.7436 GB
+Semantic prediction: 17.2340 GB
+Semantic absolute error: 2.4904 GB
+Semantic neighbors: 13905309, 13860206, 13901606, 13901524, 13783934
+Structured prediction: 16.0728 GB
+Structured absolute error: 1.3292 GB
+Structured neighbors: 13894950, 13886626, 13898917, 13905309, 13970735
+Global median baseline: 20.1656 GB
+Baseline absolute error: 5.4220 GB
+----------------------------------------

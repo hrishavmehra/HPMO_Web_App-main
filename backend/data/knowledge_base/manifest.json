@@ -1,0 +1,7 @@
+{
+  "collection_name": "hpmo_jobs_pilot_1000",
+  "expected_records": 1000,
+  "bundle_file": "chroma_db_bundle.tar.gz",
+  "bundle_sha256": "6b86f9372435949113a361ed2563dccc1a14342685baef8185f798b65b8958b1",
+  "bundle_size_bytes": 2835694
+}
