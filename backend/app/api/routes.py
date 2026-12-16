@@ -3,13 +3,26 @@
 import math
 from typing import Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, Header, HTTPException, Query, status
 
 from app.core.config import Settings, get_settings
 from app.schemas.analytics import AnalyticsResponse, DashboardResponse, HealthResponse
+from app.schemas.auth import (
+    AuthResponse,
+    LoginRequest,
+    LogoutResponse,
+    SignUpRequest,
+    UserProfile,
+)
 from app.schemas.job import HistoricalJobRecord, JobConfigRequest, JobListResponse, PartitionsResponse
 from app.schemas.recommendation import RecommendationListResponse, RecommendationResponse
 from app.services.analytics_service import AnalyticsService, get_analytics_service
+from app.services.auth_store import (
+    AuthStore,
+    EmailAlreadyRegisteredError,
+    InvalidCredentialsError,
+    get_auth_store,
+)
 from app.services.history_store import RecommendationHistoryStore, get_history_store
 from app.services.llm_service import LLMService, get_llm_service
 from app.services.recommendation_service import RecommendationService, get_recommendation_service
@@ -201,3 +214,88 @@ def get_analytics(
 ) -> AnalyticsResponse:
     """Return utilization, wastage, under-allocation, OOM frequency, and research evaluation metrics."""
     return analytics_service.get_analytics()
+
+
+def _extract_bearer_token(authorization: Optional[str]) -> Optional[str]:
+    if not authorization:
+        return None
+    parts = authorization.strip().split(" ", 1)
+    if len(parts) != 2 or parts[0].lower() != "bearer":
+        return None
+    token = parts[1].strip()
+    return token or None
+
+
+@router.post(
+    "/auth/signup",
+    response_model=AuthResponse,
+    status_code=status.HTTP_201_CREATED,
+    summary="Create a new HPMO user account",
+)
+def sign_up(
+    payload: SignUpRequest,
+    auth_store: AuthStore = Depends(get_auth_store),
+) -> AuthResponse:
+    """Register a new user account and issue a bearer session token."""
+    try:
+        return auth_store.register_user(payload)
+    except EmailAlreadyRegisteredError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=str(exc),
+        ) from exc
+
+
+@router.post(
+    "/auth/login",
+    response_model=AuthResponse,
+    summary="Sign in to an existing HPMO account",
+)
+def log_in(
+    payload: LoginRequest,
+    auth_store: AuthStore = Depends(get_auth_store),
+) -> AuthResponse:
+    """Authenticate with email and password and return a bearer session token."""
+    try:
+        return auth_store.authenticate_user(payload.email, payload.password)
+    except InvalidCredentialsError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail=str(exc),
+        ) from exc
+
+
+@router.get(
+    "/auth/me",
+    response_model=UserProfile,
+    summary="Get the currently signed-in user",
+)
+def get_current_user(
+    authorization: Optional[str] = Header(default=None),
+    auth_store: AuthStore = Depends(get_auth_store),
+) -> UserProfile:
+    """Validate bearer token and return the active user's profile."""
+    token = _extract_bearer_token(authorization)
+    user = auth_store.get_user_by_token(token) if token else None
+    if user is None:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Authentication required or session expired.",
+        )
+    return user
+
+
+@router.post(
+    "/auth/logout",
+    response_model=LogoutResponse,
+    summary="Sign out of the current HPMO session",
+)
+def log_out(
+    authorization: Optional[str] = Header(default=None),
+    auth_store: AuthStore = Depends(get_auth_store),
+) -> LogoutResponse:
+    """Revoke the current bearer session token if provided."""
+    token = _extract_bearer_token(authorization)
+    if token:
+        auth_store.revoke_token(token)
+    return LogoutResponse()

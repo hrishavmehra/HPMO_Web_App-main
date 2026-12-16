@@ -48,7 +48,32 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-async function executeFetch(path, { method = 'GET', body = null, timeoutMs = DEFAULT_TIMEOUT_MS } = {}) {
+const AUTH_TOKEN_STORAGE_KEY = 'hpmo_auth_token';
+
+export function getStoredAuthToken() {
+  try {
+    return window.localStorage.getItem(AUTH_TOKEN_STORAGE_KEY) || '';
+  } catch (_err) {
+    return '';
+  }
+}
+
+export function setStoredAuthToken(token) {
+  try {
+    if (token) {
+      window.localStorage.setItem(AUTH_TOKEN_STORAGE_KEY, token);
+    } else {
+      window.localStorage.removeItem(AUTH_TOKEN_STORAGE_KEY);
+    }
+  } catch (_err) {
+    // Ignore storage unavailability
+  }
+}
+
+async function executeFetch(
+  path,
+  { method = 'GET', body = null, headers = {}, timeoutMs = DEFAULT_TIMEOUT_MS } = {}
+) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
 
@@ -58,6 +83,7 @@ async function executeFetch(path, { method = 'GET', body = null, timeoutMs = DEF
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',
+        ...headers,
       },
       body: body !== null ? JSON.stringify(body) : undefined,
       signal: controller.signal,
@@ -109,7 +135,10 @@ async function executeFetch(path, { method = 'GET', body = null, timeoutMs = DEF
   }
 }
 
-async function requestJson(path, { method = 'GET', body = null, timeoutMs = DEFAULT_TIMEOUT_MS } = {}) {
+async function requestJson(
+  path,
+  { method = 'GET', body = null, headers = {}, timeoutMs = DEFAULT_TIMEOUT_MS } = {}
+) {
   activeRequests += 1;
   const coldStartTimer = setTimeout(() => {
     if (activeRequests > 0) {
@@ -124,7 +153,7 @@ async function requestJson(path, { method = 'GET', body = null, timeoutMs = DEFA
 
     for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
       try {
-        const result = await executeFetch(path, { method, body, timeoutMs });
+        const result = await executeFetch(path, { method, body, headers, timeoutMs });
         wakingUpState = false;
         return result;
       } catch (err) {
@@ -183,4 +212,23 @@ export const hpmoApi = {
   getRecommendations: (limit = 20) => requestJson(`/api/recommendations?limit=${limit}`),
   getRecommendationDetail: (recommendationId) =>
     requestJson(`/api/recommendations/${encodeURIComponent(recommendationId)}`),
+  signUp: (payload) =>
+    requestJson('/api/auth/signup', {
+      method: 'POST',
+      body: payload,
+    }),
+  logIn: (payload) =>
+    requestJson('/api/auth/login', {
+      method: 'POST',
+      body: payload,
+    }),
+  getCurrentUser: (token) =>
+    requestJson('/api/auth/me', {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    }),
+  logOut: (token) =>
+    requestJson('/api/auth/logout', {
+      method: 'POST',
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    }),
 };

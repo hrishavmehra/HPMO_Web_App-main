@@ -1,9 +1,15 @@
 import React, { useCallback, useEffect, useState } from 'react';
 
-import { hpmoApi, subscribeBackendStatus } from './api/client';
+import {
+  getStoredAuthToken,
+  hpmoApi,
+  setStoredAuthToken,
+  subscribeBackendStatus,
+} from './api/client';
 import Layout from './components/Layout';
 import AboutPage from './pages/AboutPage';
 import AnalyticsPage from './pages/AnalyticsPage';
+import AuthPage from './pages/AuthPage';
 import DashboardPage from './pages/DashboardPage';
 import HistoricalJobsPage from './pages/HistoricalJobsPage';
 import RecommendPage from './pages/RecommendPage';
@@ -14,6 +20,7 @@ export default function App() {
   const [health, setHealth] = useState(null);
   const [wakingUp, setWakingUp] = useState(false);
   const [latestRecommendation, setLatestRecommendation] = useState(null);
+  const [currentUser, setCurrentUser] = useState(null);
 
   const refreshHealth = useCallback(async () => {
     try {
@@ -37,10 +44,41 @@ export default function App() {
 
   useEffect(() => {
     refreshHealth();
+    const token = getStoredAuthToken();
+    if (token) {
+      hpmoApi
+        .getCurrentUser(token)
+        .then((user) => setCurrentUser(user))
+        .catch(() => {
+          setStoredAuthToken('');
+          setCurrentUser(null);
+        });
+    }
     return subscribeBackendStatus((state) => {
       setWakingUp(state.wakingUp);
     });
   }, [refreshHealth]);
+
+  const handleAuthSuccess = (user) => {
+    setCurrentUser(user);
+    setActivePage('dashboard');
+  };
+
+  const handleSignOut = async () => {
+    const token = getStoredAuthToken();
+    setStoredAuthToken('');
+    setCurrentUser(null);
+    if (token) {
+      try {
+        await hpmoApi.logOut(token);
+      } catch (_err) {
+        // Ignore network errors on sign out
+      }
+    }
+    if (activePage === 'account') {
+      setActivePage('dashboard');
+    }
+  };
 
   const handleRecommendationReady = (result) => {
     setLatestRecommendation(result);
@@ -81,6 +119,18 @@ export default function App() {
         return <AnalyticsPage />;
       case 'about':
         return <AboutPage />;
+      case 'signup':
+      case 'login':
+      case 'account':
+        return (
+          <AuthPage
+            initialMode={activePage === 'login' ? 'login' : 'signup'}
+            currentUser={currentUser}
+            onAuthSuccess={handleAuthSuccess}
+            onSignOut={handleSignOut}
+            onNavigate={setActivePage}
+          />
+        );
       default:
         return (
           <DashboardPage
@@ -98,6 +148,8 @@ export default function App() {
       health={health}
       wakingUp={wakingUp}
       onRefreshHealth={refreshHealth}
+      currentUser={currentUser}
+      onSignOut={handleSignOut}
     >
       {renderPage()}
     </Layout>

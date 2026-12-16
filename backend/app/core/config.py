@@ -34,7 +34,7 @@ class Settings(BaseSettings):
     )
 
     # Application
-    app_name: str = "HPMO – HPC Memory Optimization Platform"
+    app_name: str = "HPMO"
     app_version: str = "1.0.0"
     api_host: str = "0.0.0.0"
     api_port: int = 8000
